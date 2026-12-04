@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lead Gen and Marketing AI</title>
-<meta name="description" content="AI-powered lead generation and social media marketing for small businesses.">
+<title>Lead Gen and Marketing AI - More Qualified Leads, Less Chasing</title>
+<meta name="description" content="AI-powered lead generation, follow-up, and marketing systems for service businesses.">
 <style>
   :root {
     --blue: #011F5B;
@@ -22,22 +22,24 @@
     color: var(--ink);
     line-height: 1.6;
   }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
 
   header {
     background: var(--card);
     border-bottom: 3px solid var(--blue);
-    padding: 20px 0;
+    padding: 18px 0;
+    position: sticky; top: 0; z-index: 10;
   }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.4px; color: var(--blue); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .brand { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.4px; color: var(--blue); }
   .brand span { color: var(--red); }
-  nav a { margin-left: 22px; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  nav a { margin-left: 18px; color: var(--muted); text-decoration: none; font-size: 0.93rem; }
   nav a:hover { color: var(--red); }
 
-  .hero { padding: 72px 0 56px; text-align: center; }
-  .hero h1 { font-size: 2.4rem; color: var(--blue); margin-bottom: 16px; }
-  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .hero { padding: 70px 0 54px; text-align: center; }
+  .hero h1 { font-size: 2.5rem; color: var(--blue); margin-bottom: 8px; line-height: 1.25; }
+  .hero h1 .accent { color: var(--red); }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 14px auto 26px; }
   .btn {
     display: inline-block;
     background: var(--red);
@@ -48,10 +50,32 @@
     font-weight: 600;
   }
   .btn:hover { background: #b30000; }
+  .btn.ghost { background: transparent; color: var(--blue); border: 2px solid var(--blue); margin-left: 12px; }
+  .btn.ghost:hover { background: var(--blue); color: #fff; }
+  .badges { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 6px 16px; font-size: 0.88rem; color: var(--blue); font-weight: 600;
+  }
 
-  section { padding: 48px 0; }
-  h2 { color: var(--blue); font-size: 1.6rem; margin-bottom: 10px; }
-  .sub { color: var(--muted); margin-bottom: 28px; }
+  section { padding: 46px 0; }
+  .kicker { color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; margin-bottom: 6px; }
+  h2 { color: var(--blue); font-size: 1.65rem; margin-bottom: 10px; }
+  .sub { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
+
+  .twocol { display: flex; gap: 24px; flex-wrap: wrap; }
+  .twocol > div { flex: 1 1 320px; }
+  .panel-bad, .panel-good {
+    border-radius: 8px; padding: 24px 26px;
+  }
+  .panel-bad { background: #fdf3f3; border: 1px solid #f0d5d5; }
+  .panel-good { background: #f2f7f2; border: 1px solid #d3e4d3; }
+  .panel-bad h3 { color: var(--red); margin-bottom: 10px; font-size: 1.05rem; }
+  .panel-good h3 { color: #1e6b1e; margin-bottom: 10px; font-size: 1.05rem; }
+  .panel-bad ul, .panel-good ul { list-style: none; }
+  .panel-bad li, .panel-good li { padding: 5px 0 5px 24px; position: relative; font-size: 0.97rem; }
+  .panel-bad li::before { content: "\2715"; position: absolute; left: 0; color: var(--red); }
+  .panel-good li::before { content: "\2713"; position: absolute; left: 0; color: #1e6b1e; font-weight: 700; }
 
   .cards { display: flex; gap: 24px; flex-wrap: wrap; }
   .card {
@@ -60,32 +84,26 @@
     border: 1px solid var(--line);
     border-top: 4px solid var(--blue);
     border-radius: 8px;
-    padding: 28px;
+    padding: 26px;
   }
   .card.red { border-top-color: var(--red); }
-  .card h3 { color: var(--blue); font-size: 1.15rem; margin-bottom: 4px; }
-  .price { font-size: 1.9rem; font-weight: 700; color: var(--red); margin-bottom: 14px; }
-  .price small { font-size: 0.95rem; color: var(--muted); font-weight: 400; }
+  .card h3 { color: var(--blue); font-size: 1.12rem; margin-bottom: 4px; }
+  .card .best { color: var(--red); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; }
+  .card p { color: var(--muted); font-size: 0.97rem; }
   .card ul { list-style: none; }
   .card li { padding: 6px 0 6px 24px; position: relative; color: var(--ink); }
   .card li::before { content: "\2713"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+  .price { font-size: 1.9rem; font-weight: 700; color: var(--red); margin-bottom: 14px; }
+  .price small { font-size: 0.95rem; color: var(--muted); font-weight: 400; }
+  .num-tag { color: var(--red); font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; }
 
-  .note {
-    background: #fff5f5;
-    border: 1px solid #f0d5d5;
-    border-radius: 8px;
-    padding: 16px 20px;
-    color: var(--ink);
-    margin-top: 26px;
-  }
-
-  .steps { display: flex; gap: 24px; flex-wrap: wrap; counter-reset: step; }
+  .steps { display: flex; gap: 24px; flex-wrap: wrap; }
   .step {
-    flex: 1 1 260px;
+    flex: 1 1 200px;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 24px;
+    padding: 22px;
   }
   .step .num {
     display: inline-block;
@@ -98,8 +116,42 @@
     font-weight: 700;
     margin-bottom: 12px;
   }
-  .step h3 { font-size: 1.05rem; color: var(--blue); margin-bottom: 6px; }
-  .step p { color: var(--muted); font-size: 0.97rem; }
+  .step h3 { font-size: 1.02rem; color: var(--blue); margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: 0.95rem; }
+
+  .tiles { display: flex; gap: 20px; flex-wrap: wrap; }
+  .tile {
+    flex: 1 1 280px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 22px;
+  }
+  .tile .emo { font-size: 1.6rem; }
+  .tile h3 { color: var(--blue); font-size: 1.05rem; margin: 8px 0 6px; }
+  .tile p { color: var(--muted); font-size: 0.95rem; }
+
+  .note {
+    background: #fff5f5;
+    border: 1px solid #f0d5d5;
+    border-radius: 8px;
+    padding: 16px 20px;
+    color: var(--ink);
+    margin-top: 26px;
+  }
+
+  .offer {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--red);
+    border-radius: 8px;
+    padding: 30px 32px;
+  }
+  .offer p { margin-bottom: 12px; }
+  .offer ul { list-style: none; margin: 14px 0; }
+  .offer li { padding: 5px 0 5px 24px; position: relative; }
+  .offer li::before { content: "\2713"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+  .offer a { color: var(--red); font-weight: 600; }
 
   .panel {
     background: var(--card);
@@ -112,6 +164,33 @@
   .panel strong { color: var(--blue); }
   .panel a { color: var(--red); }
 
+  .calc { display: flex; gap: 28px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 30px; }
+  .calc > div { flex: 1 1 300px; }
+  .calc label { display: block; font-weight: 600; color: var(--blue); margin: 16px 0 6px; }
+  .calc output { color: var(--red); margin-left: 8px; }
+  .calc input[type=range] { width: 100%; accent-color: var(--red); }
+  .calc-results { background: var(--blue); color: #fff; border-radius: 8px; padding: 26px; }
+  .calc-results h3 { font-size: 0.85rem; letter-spacing: 1px; color: #b9c6e4; margin-bottom: 16px; }
+  .calc-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .calc-row strong { color: #ffd9d9; font-size: 1.15rem; }
+  .calc-row.gain strong { color: #ff9d9d; }
+  .calc-note { font-size: 0.85rem; color: var(--muted); margin-top: 16px; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 22px; margin-bottom: 12px; }
+  details summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  form.leadform { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 30px; }
+  form.leadform label { display: block; font-weight: 600; color: var(--blue); margin: 14px 0 4px; font-size: 0.95rem; }
+  form.leadform input, form.leadform select, form.leadform textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px;
+    font-family: inherit; font-size: 0.97rem; background: var(--bg);
+  }
+  form.leadform textarea { min-height: 90px; }
+  form.leadform .btn { border: 0; cursor: pointer; margin-top: 20px; font-size: 1rem; }
+  .form-note { font-size: 0.85rem; color: var(--muted); margin-top: 12px; }
+  #formSuccess { display: none; margin-top: 14px; background: #f2f7f2; border: 1px solid #d3e4d3; color: #1e6b1e; padding: 12px 16px; border-radius: 6px; }
+
   footer {
     background: var(--blue);
     color: #dfe5f2;
@@ -122,14 +201,18 @@
   footer a { color: #fff; text-decoration: underline; }
 </style>
 </head>
-<body>
+<body id="top">
 
 <header>
   <div class="wrap">
     <div class="brand">Lead Gen <span>and</span> Marketing AI</div>
     <nav>
       <a href="#packages">Packages</a>
-      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#data-offer">Data offer</a>
+      <a href="#calculator">Estimator</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -138,12 +221,47 @@
 <div class="wrap">
 
   <div class="hero">
-    <h1>More leads. Better marketing. Less of your time.</h1>
-    <p>We use AI to find new customers for your business and keep your social media working for you, so you can run your business instead of chasing it.</p>
-    <a class="btn" href="mailto:terry@leadgenandmarketingai.com">Get started</a>
+    <h1>More qualified leads. <span class="accent">Less chasing.</span><br>More closed business.</h1>
+    <p class="lead">We build AI-powered systems that find your next customers, follow up in minutes - not days - and keep your pipeline moving while you run your business.</p>
+    <a class="btn" href="#contact">Book a free strategy call</a>
+    <a class="btn ghost" href="#calculator">Estimate your opportunity</a>
+    <div class="badges">
+      <span class="badge">No long-term contract to start</span>
+      <span class="badge">Systems built around your CRM</span>
+      <span class="badge">You approve every campaign</span>
+    </div>
   </div>
 
+  <section id="problem">
+    <div class="kicker">The real problem</div>
+    <h2>Most businesses don't have a lead problem. They have a follow-up problem.</h2>
+    <p class="sub">Leads go cold while you're on a job, in a meeting, or with a client. By the time you call back, they've already booked with someone who answered first.</p>
+    <div class="twocol">
+      <div class="panel-bad">
+        <h3>Doing it the old way</h3>
+        <ul>
+          <li>New inquiries sit for hours - or until tomorrow</li>
+          <li>Old leads and past clients never get re-contacted</li>
+          <li>Posting on social media when you "find time"</li>
+          <li>No idea which marketing is actually producing calls</li>
+          <li>Good conversations die because nobody followed up twice</li>
+        </ul>
+      </div>
+      <div class="panel-good">
+        <h3>With a system behind you</h3>
+        <ul>
+          <li>Every new lead gets a response within minutes, day or night</li>
+          <li>Automatic text, email, and call sequences that sound like you</li>
+          <li>Your past list gets reactivated with a real offer, not spam</li>
+          <li>Content goes out on schedule - written once, working all month</li>
+          <li>You see every lead, every conversation, and what's booked</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="packages">
+    <div class="kicker">Packages</div>
     <h2>Social media management packages</h2>
     <p class="sub">Month to month. Cancel with 30 days' notice. First month is paid up front, before any work begins.</p>
     <div class="cards">
@@ -171,41 +289,213 @@
     </div>
   </section>
 
-  <section id="how">
-    <h2>How it works</h2>
-    <p class="sub">A simple, straightforward process.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="num">1</div>
-        <h3>Tell us about your business</h3>
-        <p>A short questionnaire covers your platforms, goals and how often you want to post.</p>
+  <section id="services">
+    <div class="kicker">Services</div>
+    <h2>Everything you need to turn attention into appointments.</h2>
+    <p class="sub">Pick one service to start, or let us build the full system. Every engagement starts with a free strategy call and a written plan - you approve the scope before anything launches.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num-tag">01</div>
+        <h3>AI Lead Generation Campaigns</h3>
+        <p>Targeted campaigns on Google, Facebook, Instagram, and LinkedIn that put a specific offer in front of people ready to buy - not just people scrolling.</p>
+        <div class="best">Best for: new pipeline</div>
       </div>
-      <div class="step">
-        <div class="num">2</div>
-        <h3>We build and run it</h3>
-        <p>We create the graphics, write the captions and publish on schedule. You approve the direction up front.</p>
+      <div class="card red">
+        <div class="num-tag">02</div>
+        <h3>Speed-to-Lead Follow-Up</h3>
+        <p>AI-assisted calls, texts, and emails that respond to every inquiry in minutes, answer common questions, and book straight onto your calendar.</p>
+        <div class="best">Best for: leads going cold</div>
       </div>
-      <div class="step">
-        <div class="num">3</div>
-        <h3>You see the results</h3>
-        <p>A plain-language monthly summary shows what went out and how it performed.</p>
+      <div class="card">
+        <div class="num-tag">03</div>
+        <h3>Database Reactivation</h3>
+        <p>Your past clients, old estimates, and "not right now" leads are your cheapest source of new business. We re-open those conversations properly.</p>
+        <div class="best">Best for: an existing list</div>
+      </div>
+      <div class="card red">
+        <div class="num-tag">04</div>
+        <h3>Content &amp; Social Marketing</h3>
+        <p>A month of posts, short videos, and emails planned and produced from your real work - so you stay visible without living on your phone.</p>
+        <div class="best">Best for: staying top of mind</div>
+      </div>
+      <div class="card">
+        <div class="num-tag">05</div>
+        <h3>Landing Pages &amp; Funnels</h3>
+        <p>Fast, focused pages for each offer - with a clear next step, instant lead alerts, and tracking so you know exactly where every lead came from.</p>
+        <div class="best">Best for: converting clicks</div>
+      </div>
+      <div class="card red">
+        <div class="num-tag">06</div>
+        <h3>CRM Setup &amp; Lead Scoring</h3>
+        <p>We organize your contacts, score who's ready to talk, and build the pipeline view you check each morning. No more leads buried in your inbox.</p>
+        <div class="best">Best for: getting organized</div>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>See our work</h2>
-    <p class="sub">An example of content we produce and manage.</p>
+  <section id="process">
+    <div class="kicker">How it works</div>
+    <h2>From first call to a working system in four steps.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Strategy call</h3>
+        <p>We look at where your leads come from today, where they leak, and what one working system would be worth to you. Free, no pressure.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Written plan</h3>
+        <p>You get the offer, the audience, the channels, and the follow-up sequence in writing - with pricing - before you commit to anything.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Build &amp; launch</h3>
+        <p>We build the pages, campaigns, and automations, connect them to your calendar and CRM, and test every step with you.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3>Measure &amp; improve</h3>
+        <p>A simple weekly view: leads in, conversations started, appointments booked. We keep what works and cut what doesn't.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="who">
+    <div class="kicker">Who we help</div>
+    <h2>Built for businesses that sell conversations, not just clicks.</h2>
+    <p class="sub">If your sale starts with a phone call, a consultation, or an estimate, this is built for you.</p>
+    <div class="tiles">
+      <div class="tile"><div class="emo">🏠</div><h3>Real Estate</h3><p>Buyer and seller leads, past-client reactivation, and showing follow-up that never slips.</p></div>
+      <div class="tile"><div class="emo">☀️</div><h3>Solar &amp; Home Services</h3><p>Estimate requests answered in minutes, and old quotes brought back to life.</p></div>
+      <div class="tile"><div class="emo">📈</div><h3>Financial Services</h3><p>Seminar and consultation funnels, compliant follow-up, and a pipeline you can actually see.</p></div>
+      <div class="tile"><div class="emo">🔧</div><h3>Local Service Businesses</h3><p>Contractors, cleaners, movers, and trades - where the first business to respond usually wins the job.</p></div>
+      <div class="tile"><div class="emo">⚖️</div><h3>Professional Services</h3><p>Attorneys, accountants, and consultants who need qualified consultations, not tire-kickers.</p></div>
+      <div class="tile"><div class="emo">🏢</div><h3>Established B2B Companies</h3><p>Teams with years of contacts and workflow history sitting unused - we turn that list into outreach that books meetings.</p></div>
+    </div>
+  </section>
+
+  <section id="data-offer">
+    <div class="kicker">For established businesses</div>
+    <h2>Your business history might be worth money, too.</h2>
+    <div class="offer">
+      <p>AI developers are now paying established businesses to license their internal operating history - the emails, CRM activity, standard operating procedures, decisions, and handoffs your team produces every day.</p>
+      <p>It's not for everyone, and a review can end in no offer - licensing ranges are not guaranteed. The strongest fits have <strong>10+ office-based staff, 3+ years of records, and real documented workflows</strong>. Businesses that are mostly contractors, field-only crews, or franchise locations are usually not a fit.</p>
+      <p>The review is free. You keep ownership of your data, and you approve the scope before anything moves.</p>
+      <p><strong>What the free review looks at</strong></p>
+      <ul>
+        <li>How many years of operating records you have</li>
+        <li>How documented your workflows and decisions are</li>
+        <li>Whether your team's work happens in email, CRM, and shared systems</li>
+        <li>What a licensing scope would - and would not - include</li>
+      </ul>
+      <p><a href="https://getmydataoffer.com/?ref=rp-37b9207cdd7a4f32be3237d90f67c665">Check your fit - free review →</a></p>
+      <p>Prefer to talk it through first? <a href="#contact">Book the strategy call</a> and mention the data review - we'll walk through whether your business fits before you submit anything.</p>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="kicker">Estimator</div>
+    <div class="calc">
+      <div>
+        <h2>What is slow follow-up costing you?</h2>
+        <p class="sub">Move the sliders to your real numbers. This is a simple illustration - not a promise - but most owners are surprised by the size of the leak.</p>
+        <label for="leads">New inquiries per month <output id="leadsOut">30</output></label>
+        <input type="range" id="leads" min="5" max="200" step="5" value="30">
+        <label for="value">Average value of a closed deal <output id="valueOut">$5,000</output></label>
+        <input type="range" id="value" min="500" max="50000" step="500" value="5000">
+        <label for="close">Your current close rate <output id="closeOut">20%</output></label>
+        <input type="range" id="close" min="5" max="60" step="1" value="20">
+        <p class="calc-note">Illustrative only: it assumes the same lead volume and deal value, with a 5-point close-rate improvement from faster, more consistent follow-up. Your plan on the strategy call uses your actual numbers.</p>
+      </div>
+      <div class="calc-results" aria-live="polite">
+        <h3>YOUR MONTHLY PICTURE</h3>
+        <div class="calc-row"><span>Deals you close now</span><strong id="nowDeals">6</strong></div>
+        <div class="calc-row"><span>Revenue from those deals</span><strong id="nowRev">$30,000</strong></div>
+        <div class="calc-row"><span>If follow-up lifted your close rate by just 5 points…</span><strong id="liftDeals">7.5</strong></div>
+        <div class="calc-row gain"><span>Extra revenue per month</span><strong id="liftRev">+$7,500</strong></div>
+        <div class="calc-row gain"><span>Extra revenue per year</span><strong id="liftYear">+$90,000</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="kicker">Questions</div>
+    <h2>Straight answers before you book.</h2>
+    <details>
+      <summary>Do I need a big advertising budget to start?</summary>
+      <p>No. Most clients start by fixing follow-up and reactivating the list they already have - that costs far less than ads. Paid campaigns come after, once we know an offer converts.</p>
+    </details>
+    <details>
+      <summary>Will the AI sound like a robot to my customers?</summary>
+      <p>The sequences are written in your voice, from your real offers, and you approve them first. AI handles the speed and consistency; the words, the offer, and any sensitive conversation stay human - and a person can step in at any point.</p>
+    </details>
+    <details>
+      <summary>What do I need to have ready?</summary>
+      <p>Just access to wherever your contacts live today - a CRM, a spreadsheet, or even your phone - and one clear offer. We handle the setup, pages, and connections from there.</p>
+    </details>
+    <details>
+      <summary>How fast can a system go live?</summary>
+      <p>A follow-up or reactivation system can typically be built and tested within the first couple of weeks after the plan is approved. Your written plan will give you an exact timeline before you commit.</p>
+    </details>
+    <details>
+      <summary>Am I locked into a long contract?</summary>
+      <p>No long-term contract is required to start. We earn the next month by showing you leads, conversations, and appointments from this one.</p>
+    </details>
+    <details>
+      <summary>What does the strategy call cover?</summary>
+      <p>Where your leads come from, where they're leaking, what your list is worth, and the single system we'd build first - with pricing in writing afterward. If we're not the right fit, you'll still leave knowing your numbers.</p>
+    </details>
+  </section>
+
+  <section id="about">
+    <div class="kicker">About</div>
+    <h2>Marketing built by someone who has to close the leads himself.</h2>
+    <div class="panel">
+      <p>Lead Gen and Marketing AI was founded by <strong>Terrence Alexander</strong>, based in Brooklyn, NY. He works every day in the businesses this company serves - real estate, financial services, and solar and energy upgrades across New York. The company was built from firsthand frustration: good people losing good business simply because follow-up couldn't keep up.</p>
+      <p><strong>You own everything</strong> - your list, your pages, your accounts. Nothing is held hostage. <strong>You approve the words</strong> - every script and campaign is reviewed by you before it goes out under your name. <strong>Plain reporting</strong> - leads, conversations, and appointments, not vanity metrics. <strong>Start small</strong> - prove one system works before you scale it.</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="kicker">See our work</div>
+    <h2>Content we produce and manage.</h2>
     <div class="panel">
       <p><strong>YouTube:</strong> <a href="https://youtube.com/@sustainablerealestatenyc">Luxury Sustainable Real Estate NYC - Italy</a></p>
     </div>
   </section>
 
   <section id="contact">
-    <h2>Contact</h2>
-    <p class="sub">Questions or ready to start? Reach out any time.</p>
-    <div class="panel">
+    <div class="kicker">Contact</div>
+    <h2>Book your free strategy call.</h2>
+    <p class="sub">Tell us a little about your business and where leads are slipping. We'll come back with a time - same day or next day whenever possible - and a plan in writing after we talk.</p>
+    <form class="leadform" id="leadForm">
+      <label for="fName">Your name *</label>
+      <input type="text" id="fName" required>
+      <label for="fBiz">Business name</label>
+      <input type="text" id="fBiz">
+      <label for="fEmail">Email *</label>
+      <input type="email" id="fEmail" required>
+      <label for="fPhone">Phone</label>
+      <input type="tel" id="fPhone">
+      <label for="fType">What kind of business?</label>
+      <select id="fType">
+        <option>Real estate</option>
+        <option>Solar / home services</option>
+        <option>Financial services</option>
+        <option>Local service business</option>
+        <option>Professional services</option>
+        <option>B2B company</option>
+        <option>Other</option>
+      </select>
+      <label for="fGoal">Where are leads slipping right now? *</label>
+      <textarea id="fGoal" required></textarea>
+      <button class="btn" type="submit">Start the conversation →</button>
+      <p class="form-note">Submitting opens your email app with everything pre-filled, addressed to Lead Gen and Marketing AI - just press send. Nothing is stored on this page.</p>
+      <div id="formSuccess">✓ Your email is ready - check your email app and press send. We'll reply with strategy-call times.</div>
+    </form>
+    <div class="panel" style="margin-top: 20px;">
       <p><strong>Email:</strong> <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p>
+      <p><strong>Based in:</strong> Brooklyn, New York - working with clients remotely</p>
       <p>We usually reply within one business day.</p>
     </div>
   </section>
@@ -214,9 +504,48 @@
 
 <footer>
   <div class="wrap">
-    <p>&copy; 2026 Lead Gen and Marketing AI &nbsp;|&nbsp; <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p>
+    <p>&copy; 2026 Lead Gen and Marketing AI &nbsp;|&nbsp; Brooklyn, NY &nbsp;|&nbsp; <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var leads=document.getElementById('leads'), val=document.getElementById('value'), close=document.getElementById('close');
+  function fmt(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
+  function calc(){
+    var L=+leads.value, V=+val.value, C=+close.value;
+    document.getElementById('leadsOut').textContent=L;
+    document.getElementById('valueOut').textContent=fmt(V);
+    document.getElementById('closeOut').textContent=C+'%';
+    var nowDeals=L*C/100, liftDeals=L*(C+5)/100;
+    document.getElementById('nowDeals').textContent=(Math.round(nowDeals*10)/10);
+    document.getElementById('nowRev').textContent=fmt(nowDeals*V);
+    document.getElementById('liftDeals').textContent=(Math.round(liftDeals*10)/10);
+    var extra=(liftDeals-nowDeals)*V;
+    document.getElementById('liftRev').textContent='+'+fmt(extra);
+    document.getElementById('liftYear').textContent='+'+fmt(extra*12);
+  }
+  [leads,val,close].forEach(function(el){ el.addEventListener('input',calc); });
+  calc();
+
+  document.getElementById('leadForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('fName').value.trim(),
+        biz=document.getElementById('fBiz').value.trim(),
+        email=document.getElementById('fEmail').value.trim(),
+        phone=document.getElementById('fPhone').value.trim(),
+        type=document.getElementById('fType').value,
+        goal=document.getElementById('fGoal').value.trim();
+    var subject=encodeURIComponent('Strategy call request - '+name+(biz?' ('+biz+')':''));
+    var body=encodeURIComponent(
+      'Name: '+name+'\nBusiness: '+(biz||'-')+'\nEmail: '+email+'\nPhone: '+(phone||'-')+
+      '\nBusiness type: '+type+'\n\nWhere leads are slipping:\n'+goal+
+      '\n\n- Sent from leadgenandmarketingai.com');
+    window.location.href='mailto:terry@leadgenandmarketingai.com?subject='+subject+'&body='+body;
+    document.getElementById('formSuccess').style.display='block';
+  });
+})();
+</script>
 
 </body>
 </html>
