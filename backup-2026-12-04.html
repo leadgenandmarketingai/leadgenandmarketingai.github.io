@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Gen and Marketing AI</title>
+<meta name="description" content="AI-powered lead generation and social media marketing for small businesses.">
+<style>
+  :root {
+    --blue: #011F5B;
+    --red: #990000;
+    --ink: #1b2233;
+    --muted: #5a6478;
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --line: #e4e8f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    background: var(--card);
+    border-bottom: 3px solid var(--blue);
+    padding: 20px 0;
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.4px; color: var(--blue); }
+  .brand span { color: var(--red); }
+  nav a { margin-left: 22px; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { color: var(--red); }
+
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .hero h1 { font-size: 2.4rem; color: var(--blue); margin-bottom: 16px; }
+  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .btn {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    padding: 13px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .btn:hover { background: #b30000; }
+
+  section { padding: 48px 0; }
+  h2 { color: var(--blue); font-size: 1.6rem; margin-bottom: 10px; }
+  .sub { color: var(--muted); margin-bottom: 28px; }
+
+  .cards { display: flex; gap: 24px; flex-wrap: wrap; }
+  .card {
+    flex: 1 1 300px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 28px;
+  }
+  .card.red { border-top-color: var(--red); }
+  .card h3 { color: var(--blue); font-size: 1.15rem; margin-bottom: 4px; }
+  .price { font-size: 1.9rem; font-weight: 700; color: var(--red); margin-bottom: 14px; }
+  .price small { font-size: 0.95rem; color: var(--muted); font-weight: 400; }
+  .card ul { list-style: none; }
+  .card li { padding: 6px 0 6px 24px; position: relative; color: var(--ink); }
+  .card li::before { content: "\2713"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+
+  .note {
+    background: #fff5f5;
+    border: 1px solid #f0d5d5;
+    border-radius: 8px;
+    padding: 16px 20px;
+    color: var(--ink);
+    margin-top: 26px;
+  }
+
+  .steps { display: flex; gap: 24px; flex-wrap: wrap; counter-reset: step; }
+  .step {
+    flex: 1 1 260px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .step .num {
+    display: inline-block;
+    width: 34px; height: 34px;
+    line-height: 34px;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .step h3 { font-size: 1.05rem; color: var(--blue); margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: 0.97rem; }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 26px 30px;
+  }
+  .panel p { margin-bottom: 10px; }
+  .panel strong { color: var(--blue); }
+  .panel a { color: var(--red); }
+
+  footer {
+    background: var(--blue);
+    color: #dfe5f2;
+    padding: 30px 0;
+    text-align: center;
+    font-size: 0.92rem;
+  }
+  footer a { color: #fff; text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Lead Gen <span>and</span> Marketing AI</div>
+    <nav>
+      <a href="#packages">Packages</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>More leads. Better marketing. Less of your time.</h1>
+    <p>We use AI to find new customers for your business and keep your social media working for you, so you can run your business instead of chasing it.</p>
+    <a class="btn" href="mailto:terry@leadgenandmarketingai.com">Get started</a>
+  </div>
+
+  <section id="packages">
+    <h2>Social media management packages</h2>
+    <p class="sub">Month to month. Cancel with 30 days' notice. First month is paid up front, before any work begins.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Starter</h3>
+        <div class="price">$200<small>/month</small></div>
+        <ul>
+          <li>4 posts per month on 1 platform</li>
+          <li>Graphics built from your photos</li>
+          <li>Monthly summary of activity</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3>Standard</h3>
+        <div class="price">$400<small>/month</small></div>
+        <ul>
+          <li>6 posts per month on 1 platform</li>
+          <li>Custom graphics and captions</li>
+          <li>Monthly performance report</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      All packages are <strong>organic only</strong>. There is no additional ad spend, ever. Other premium options are available. We can post on your existing business page or set up separate pages that you own.
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">A simple, straightforward process.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Tell us about your business</h3>
+        <p>A short questionnaire covers your platforms, goals and how often you want to post.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>We build and run it</h3>
+        <p>We create the graphics, write the captions and publish on schedule. You approve the direction up front.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>You see the results</h3>
+        <p>A plain-language monthly summary shows what went out and how it performed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>See our work</h2>
+    <p class="sub">An example of content we produce and manage.</p>
+    <div class="panel">
+      <p><strong>YouTube:</strong> <a href="https://youtube.com/@sustainablerealestatenyc">Luxury Sustainable Real Estate NYC - Italy</a></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="sub">Questions or ready to start? Reach out any time.</p>
+    <div class="panel">
+      <p><strong>Email:</strong> <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p>
+      <p>We usually reply within one business day.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Lead Gen and Marketing AI &nbsp;|&nbsp; <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
