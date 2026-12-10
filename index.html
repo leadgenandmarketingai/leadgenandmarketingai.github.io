@@ -1,240 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lead Gen and Marketing AI - More Qualified Leads, Less Chasing</title>
 <meta name="description" content="AI-powered lead generation, follow-up, and marketing systems for service businesses.">
-<style>
-  :root {
-    --blue: #011F5B;
-    --red: #990000;
-    --ink: #1b2233;
-    --muted: #5a6478;
-    --bg: #f7f8fb;
-    --card: #ffffff;
-    --line: #e4e8f0;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.6;
-  }
-  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
-
-  header {
-    background: var(--card);
-    border-bottom: 3px solid var(--blue);
-    padding: 18px 0;
-    position: sticky; top: 0; z-index: 10;
-  }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  .brand { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.4px; color: var(--blue); }
-  .brand span { color: var(--red); }
-  nav a { margin-left: 18px; color: var(--muted); text-decoration: none; font-size: 0.93rem; }
-  nav a:hover { color: var(--red); }
-
-  .hero { padding: 70px 0 54px; text-align: center; }
-  .hero h1 { font-size: 2.5rem; color: var(--blue); margin-bottom: 8px; line-height: 1.25; }
-  .hero h1 .accent { color: var(--red); }
-  .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 14px auto 26px; }
-  .btn {
-    display: inline-block;
-    background: var(--red);
-    color: #fff;
-    padding: 13px 32px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .btn:hover { background: #b30000; }
-  .btn.ghost { background: transparent; color: var(--blue); border: 2px solid var(--blue); margin-left: 12px; }
-  .btn.ghost:hover { background: var(--blue); color: #fff; }
-  .badges { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .badge {
-    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-    padding: 6px 16px; font-size: 0.88rem; color: var(--blue); font-weight: 600;
-  }
-
-  section { padding: 46px 0; }
-  .kicker { color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; margin-bottom: 6px; }
-  h2 { color: var(--blue); font-size: 1.65rem; margin-bottom: 10px; }
-  .sub { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
-
-  .twocol { display: flex; gap: 24px; flex-wrap: wrap; }
-  .twocol > div { flex: 1 1 320px; }
-  .panel-bad, .panel-good {
-    border-radius: 8px; padding: 24px 26px;
-  }
-  .panel-bad { background: #fdf3f3; border: 1px solid #f0d5d5; }
-  .panel-good { background: #f2f7f2; border: 1px solid #d3e4d3; }
-  .panel-bad h3 { color: var(--red); margin-bottom: 10px; font-size: 1.05rem; }
-  .panel-good h3 { color: #1e6b1e; margin-bottom: 10px; font-size: 1.05rem; }
-  .panel-bad ul, .panel-good ul { list-style: none; }
-  .panel-bad li, .panel-good li { padding: 5px 0 5px 24px; position: relative; font-size: 0.97rem; }
-  .panel-bad li::before { content: "\2715"; position: absolute; left: 0; color: var(--red); }
-  .panel-good li::before { content: "\2713"; position: absolute; left: 0; color: #1e6b1e; font-weight: 700; }
-
-  .cards { display: flex; gap: 24px; flex-wrap: wrap; }
-  .cards.four .card { flex: 1 1 210px; padding: 22px; }
-  .pay { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 8px; padding: 22px 26px; margin-top: 24px; }
-  .pay h3 { color: var(--blue); margin-bottom: 6px; }
-  .card {
-    flex: 1 1 300px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--blue);
-    border-radius: 8px;
-    padding: 26px;
-  }
-  .card.red { border-top-color: var(--red); }
-  .card h3 { color: var(--blue); font-size: 1.12rem; margin-bottom: 4px; }
-  .card .best { color: var(--red); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; }
-  .card p { color: var(--muted); font-size: 0.97rem; }
-  .card ul { list-style: none; }
-  .card li { padding: 6px 0 6px 24px; position: relative; color: var(--ink); }
-  .card li::before { content: "\2713"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
-  .price { font-size: 1.9rem; font-weight: 700; color: var(--red); margin-bottom: 14px; }
-  .price small { font-size: 0.95rem; color: var(--muted); font-weight: 400; }
-  .num-tag { color: var(--red); font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; }
-
-  .steps { display: flex; gap: 24px; flex-wrap: wrap; }
-  .step {
-    flex: 1 1 200px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 22px;
-  }
-  .step .num {
-    display: inline-block;
-    width: 34px; height: 34px;
-    line-height: 34px;
-    text-align: center;
-    border-radius: 50%;
-    background: var(--blue);
-    color: #fff;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-  .step h3 { font-size: 1.02rem; color: var(--blue); margin-bottom: 6px; }
-  .step p { color: var(--muted); font-size: 0.95rem; }
-
-  .tiles { display: flex; gap: 20px; flex-wrap: wrap; }
-  .tile {
-    flex: 1 1 280px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 22px;
-  }
-  .tile .emo { font-size: 1.6rem; }
-  .tile h3 { color: var(--blue); font-size: 1.05rem; margin: 8px 0 6px; }
-  .tile p { color: var(--muted); font-size: 0.95rem; }
-
-  .note {
-    background: #fff5f5;
-    border: 1px solid #f0d5d5;
-    border-radius: 8px;
-    padding: 16px 20px;
-    color: var(--ink);
-    margin-top: 26px;
-  }
-
-  .offer {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-left: 5px solid var(--red);
-    border-radius: 8px;
-    padding: 30px 32px;
-  }
-  .offer p { margin-bottom: 12px; }
-  .offer ul { list-style: none; margin: 14px 0; }
-  .offer li { padding: 5px 0 5px 24px; position: relative; }
-  .offer li::before { content: "\2713"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
-  .offer a { color: var(--red); font-weight: 600; }
-
-  .panel {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-left: 5px solid var(--blue);
-    border-radius: 8px;
-    padding: 26px 30px;
-  }
-  .panel p { margin-bottom: 10px; }
-  .panel strong { color: var(--blue); }
-  .panel a { color: var(--red); }
-
-  .calc { display: flex; gap: 28px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 30px; }
-  .calc > div { flex: 1 1 300px; }
-  .calc label { display: block; font-weight: 600; color: var(--blue); margin: 16px 0 6px; }
-  .calc output { color: var(--red); margin-left: 8px; }
-  .calc input[type=range] { width: 100%; accent-color: var(--red); }
-  .calc-results { background: var(--blue); color: #fff; border-radius: 8px; padding: 26px; }
-  .calc-results h3 { font-size: 0.85rem; letter-spacing: 1px; color: #b9c6e4; margin-bottom: 16px; }
-  .calc-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
-  .calc-row strong { color: #ffd9d9; font-size: 1.15rem; }
-  .calc-row.gain strong { color: #ff9d9d; }
-  .calc-note { font-size: 0.85rem; color: var(--muted); margin-top: 16px; }
-
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 22px; margin-bottom: 12px; }
-  details summary { cursor: pointer; font-weight: 600; color: var(--blue); }
-  details p { margin-top: 10px; color: var(--muted); }
-
-  form.leadform { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 30px; }
-  form.leadform label { display: block; font-weight: 600; color: var(--blue); margin: 14px 0 4px; font-size: 0.95rem; }
-  form.leadform input, form.leadform select, form.leadform textarea {
-    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px;
-    font-family: inherit; font-size: 0.97rem; background: var(--bg);
-  }
-  form.leadform textarea { min-height: 90px; }
-  form.leadform .btn { border: 0; cursor: pointer; margin-top: 20px; font-size: 1rem; }
-  .form-note { font-size: 0.85rem; color: var(--muted); margin-top: 12px; }
-  #formSuccess { display: none; margin-top: 14px; background: #f2f7f2; border: 1px solid #d3e4d3; color: #1e6b1e; padding: 12px 16px; border-radius: 6px; }
-
-  footer {
-    background: var(--blue);
-    color: #dfe5f2;
-    padding: 30px 0;
-    text-align: center;
-    font-size: 0.92rem;
-  }
-  footer a { color: #fff; text-decoration: underline; }
-</style>
-</head>
+<style>:root{--blue:#011F5B;--red:#990000;--hot:#ff3b3b;--ink:#f4f5fa;--muted:#aab0c4;--bg:#07080f;--card:#11131f;--line:#23263a;--lime:#c6ff3d}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--lime)}
+header{position:sticky;top:0;z-index:20;background:rgba(7,8,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:1.15rem;text-transform:uppercase}.brand span{color:var(--hot)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600}nav a:hover{color:#fff}
+#snd{background:transparent;color:var(--lime);border:1.5px solid var(--lime);border-radius:99px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:.85rem}
+#snd[aria-pressed=true]{background:var(--lime);color:#000}
+.hero{position:relative;min-height:min(88vh,700px);display:flex;align-items:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,15,.25),rgba(7,8,15,.85))}
+.hero-in{position:relative;padding-top:60px;padding-bottom:60px}
+.eyebrow{display:inline-block;background:var(--lime);color:#000;font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:4px;margin-bottom:18px}
+h1{font-size:clamp(2.6rem,9vw,6rem);line-height:.98;font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--hot)}
+.lede{max-width:620px;font-size:1.2rem;color:#dfe3f2;margin:22px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--lime);color:#000;font-weight:800;text-decoration:none;padding:14px 24px;border-radius:8px;border:2px solid var(--lime);cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}.stats b{display:block;font-size:2.2rem;font-weight:900;letter-spacing:-.03em;line-height:1}.stats span{color:var(--muted);font-size:.9rem}
+section{padding:70px 0 10px}
+.kicker{color:var(--hot);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin-bottom:10px}
+h2{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.05;font-weight:900;letter-spacing:-.03em;margin-bottom:14px}
+h3{font-size:1.2rem;font-weight:800;margin-bottom:8px}
+.sub{color:var(--muted);max-width:760px;margin-bottom:26px;font-size:1.05rem}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.twocol>div,.panel,.offer,.tile,.step,.card,.calc-results,details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.twocol>div,.panel,.offer{padding:24px}
+.panel-bad{border-color:#5a2020!important}.panel-good{border-color:#2b5a2a!important}
+ul{list-style:none}li{padding:5px 0 5px 24px;position:relative}
+li:before{content:"\2713";position:absolute;left:0;color:var(--lime);font-weight:900}
+.panel-bad li:before{content:"\2715";color:var(--hot)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.cards.four{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{padding:24px;position:relative}.card.red{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot) inset}
+.card .tag{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#000;background:var(--lime);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+.card.red .tag{background:var(--hot);color:#fff}
+.price{font-size:3rem;font-weight:900;letter-spacing:-.04em;line-height:1;margin:6px 0 14px}.price small{font-size:1rem;color:var(--muted);font-weight:600}
+.num-tag,.num{color:var(--hot);font-weight:900;font-size:1.6rem}.best{margin-top:10px;color:var(--lime);font-size:.85rem;font-weight:700}
+.steps,.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.step,.tile{padding:22px}.tile .emo{font-size:1.8rem}
+.offer p,.panel p{margin-bottom:12px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+label{display:block;font-weight:700;margin:14px 0 4px}output{color:var(--lime);font-weight:800;float:right}
+input[type=range]{width:100%;accent-color:var(--lime)}
+.calc-results{padding:24px}.calc-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.calc-row.gain strong{color:var(--lime);font-size:1.4rem}.calc-note{color:var(--muted);font-size:.85rem;margin-top:14px}
+details{padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:800}details p{margin-top:10px;color:var(--muted)}
+.video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.leadform{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:640px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0b0d17;color:#fff;font:inherit}textarea{min-height:100px}
+.form-note{color:var(--muted);font-size:.85rem;margin-top:12px}#formSuccess{display:none;margin-top:12px;color:var(--lime);font-weight:700}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center;font-size:.9rem}
+@media(max-width:760px){.twocol,.calc{grid-template-columns:1fr}nav{display:none}.hero{min-height:min(80vh,620px)}section{padding-top:50px}}
+@media(prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:#011F5B}}
+.pay,.note,.organic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:16px;color:#dfe3f2}.pay{border-color:var(--lime)}
+.hero:after{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-100px;background:radial-gradient(circle,rgba(255,59,59,.45),transparent 65%);animation:pulse 6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.35) translate(-40px,40px);opacity:.6}}
+.ticker{overflow:hidden;background:var(--lime);color:#000;font-weight:900;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ticker div{display:inline-block;padding:10px 0;animation:tick 28s linear infinite}.ticker span{margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.vids .video{margin:0}@media(max-width:760px){.vids{grid-template-columns:1fr}}
+</style></head>
 <body id="top">
-
-<header>
-  <div class="wrap">
-    <div class="brand">Lead Gen <span>and</span> Marketing AI</div>
-    <nav>
-      <a href="#packages">Packages</a>
-      <a href="#services">Services</a>
-      <a href="#process">How it works</a>
-      <a href="#data-offer">Data offer</a>
-      <a href="#calculator">Estimator</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
+<header><div class="wrap"><div class="brand">Lead Gen <span>and</span> Marketing AI</div>
+<nav><a href="#packages">Packages</a><a href="#services">Services</a><a href="#calculator">Estimator</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<button id="snd" type="button" aria-pressed="false" aria-label="Turn music on">&#9835; Music off</button></div></header>
+<section class="hero"><video autoplay muted loop playsinline poster="" id="hv"><source src="1-hero.mp4" type="video/mp4"></video><div class="shade"></div>
+<div class="wrap hero-in"><div class="eyebrow">AI lead gen &middot; follow-up &middot; content</div>
+<h1>Stop losing leads.<br><em>Start closing them.</em></h1>
+<p class="lede">We build AI systems that find your next customers, follow up in minutes, not days, and keep your pipeline moving while you run your business.</p>
+<div class="cta"><a class="btn" href="#contact">Book a free strategy call</a><a class="btn ghost" href="#calculator">See what a slow reply costs</a></div>
+<div class="stats"><div><b>Minutes</b><span>to first reply</span></div><div><b>$0</b><span>ad spend on social</span></div><div><b>100%</b><span>you approve the words</span></div></div></div></section>
+<div class="ticker"><div><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span></div></div>
 <div class="wrap">
-
-  <div class="hero">
-    <h1>More qualified leads. <span class="accent">Less chasing.</span><br>More closed business.</h1>
-    <p class="lead">We build AI-powered systems that find your next customers, follow up in minutes - not days - and keep your pipeline moving while you run your business.</p>
-    <a class="btn" href="#contact">Book a free strategy call</a>
-    <a class="btn ghost" href="#calculator">Estimate your opportunity</a>
-    <div class="badges">
-      <span class="badge">No long-term contract to start</span>
-      <span class="badge">Systems built around your CRM</span>
-      <span class="badge">You approve every campaign</span>
-    </div>
-  </div>
-
   <section id="problem">
     <div class="kicker">The real problem</div>
     <h2>Most businesses don't have a lead problem. They have a follow-up problem.</h2>
@@ -262,61 +105,25 @@
       </div>
     </div>
   </section>
-
   <section id="packages">
-    <div class="kicker">Packages</div>
-    <h2>Social media management packages</h2>
+    <div class="kicker">Pick your level</div>
+    <h2>Four ways to get seen.</h2>
     <p class="sub">Month to month. Cancel with 30 days' notice. First month is paid up front, before any work begins.</p>
     <div class="cards four">
-      <div class="card">
-        <h3>Starter</h3>
-        <div class="price">$200<small>/month</small></div>
-        <ul>
-          <li>4 posts per month on 1 platform</li>
-          <li>Graphics built from your photos</li>
-          <li>Monthly summary of activity</li>
-        </ul>
-      </div>
-      <div class="card red">
-        <h3>Standard</h3>
-        <div class="price">$400<small>/month</small></div>
-        <ul>
-          <li>6 posts per month on 1 platform</li>
-          <li>Custom graphics and captions</li>
-          <li>Monthly performance report</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Growth</h3>
-        <div class="price">$600<small>/month</small></div>
-        <ul>
-          <li>12 posts per month across 2 platforms</li>
-          <li>Custom graphics and captions</li>
-          <li>1 short video per month</li>
-          <li>Monthly performance report</li>
-        </ul>
-      </div>
-      <div class="card red">
-        <h3>Premium</h3>
-        <div class="price">$1,000<small>/month</small></div>
-        <ul>
-          <li>20 posts per month across 3 platforms</li>
-          <li>Custom graphics and captions</li>
-          <li>4 short videos per month</li>
-          <li>Replies to comments and messages, next business day</li>
-          <li>Monthly strategy call and report</li>
-        </ul>
-      </div>
-    </div>
-    <div class="note">
-      All packages are <strong>organic only</strong>. There is no additional ad spend, ever. Other premium options are available. We can post on your existing business page or set up separate pages that you own.
+      <div class="card"><div class="tag">Dip a toe</div><h3>Side Quest</h3><div class="price">$200<small>/month</small></div>
+        <ul><li>4 posts per month on 1 platform</li><li>Graphics built from your photos</li><li>Monthly summary of activity</li></ul></div>
+      <div class="card red"><div class="tag">Most picked</div><h3>Main Character</h3><div class="price">$400<small>/month</small></div>
+        <ul><li>6 posts per month on 1 platform</li><li>Custom graphics and captions</li><li>Monthly performance report</li></ul></div>
+      <div class="card"><div class="tag">Level up</div><h3>Glow Up</h3><div class="price">$600<small>/month</small></div>
+        <ul><li>12 posts per month across 2 platforms</li><li>Custom graphics and captions</li><li>1 short video per month</li><li>Monthly performance report</li></ul></div>
+      <div class="card red"><div class="tag">All in</div><h3>Full Send</h3><div class="price">$1,000<small>/month</small></div>
+        <ul><li>20 posts per month across 3 platforms</li><li>Custom graphics and captions</li><li>4 short videos per month</li><li>Replies to comments and messages, next business day</li><li>Monthly strategy call and report</li></ul></div>
     </div>
     <div class="pay" id="pay">
       <h3>How to pay</h3>
       <p>Pay by Zelle to <strong>terrence.d.alexander@gmail.com</strong>. Your first month is paid up front, before any work begins. Questions first? Email <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a>.</p>
     </div>
-  </section>
-
+    </section>
   <section id="services">
     <div class="kicker">Services</div>
     <h2>Everything you need to turn attention into appointments.</h2>
@@ -360,7 +167,6 @@
       </div>
     </div>
   </section>
-
   <section id="process">
     <div class="kicker">How it works</div>
     <h2>From first call to a working system in four steps.</h2>
@@ -387,7 +193,12 @@
       </div>
     </div>
   </section>
-
+  <section id="work">
+    <div class="kicker">See our work</div>
+    <h2>Real content. Real numbers.</h2>
+    <div class="vids"><div class="video"><iframe src="https://www.youtube.com/embed/irSjnqJ74nk" title="NY Will Pay You to Upgrade Your Home" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="video"><iframe src="https://www.youtube.com/embed/UTnvqE5T9zI" title="Energy-Efficient Home Upgrades in NY" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>
+    <p class="sub"><a href="https://youtube.com/@sustainablerealestatenyc">Luxury Sustainable Real Estate NYC - Italy on YouTube &rarr;</a></p>
+  </section>
   <section id="who">
     <div class="kicker">Who we help</div>
     <h2>Built for businesses that sell conversations, not just clicks.</h2>
@@ -401,7 +212,6 @@
       <div class="tile"><div class="emo">🏢</div><h3>Established B2B Companies</h3><p>Teams with years of contacts and workflow history sitting unused - we turn that list into outreach that books meetings.</p></div>
     </div>
   </section>
-
   <section id="data-offer">
     <div class="kicker">For established businesses</div>
     <h2>Your business history might be worth money, too.</h2>
@@ -420,7 +230,6 @@
       <p>Prefer to talk it through first? <a href="#contact">Book the strategy call</a> and mention the data review - we'll walk through whether your business fits before you submit anything.</p>
     </div>
   </section>
-
   <section id="calculator">
     <div class="kicker">Estimator</div>
     <div class="calc">
@@ -445,7 +254,6 @@
       </div>
     </div>
   </section>
-
   <section id="faq">
     <div class="kicker">Questions</div>
     <h2>Straight answers before you book.</h2>
@@ -474,7 +282,6 @@
       <p>Where your leads come from, where they're leaking, what your list is worth, and the single system we'd build first - with pricing in writing afterward. If we're not the right fit, you'll still leave knowing your numbers.</p>
     </details>
   </section>
-
   <section id="about">
     <div class="kicker">About</div>
     <h2>Marketing built by someone who has to close the leads himself.</h2>
@@ -483,15 +290,6 @@
       <p><strong>You own everything</strong> - your list, your pages, your accounts. Nothing is held hostage. <strong>You approve the words</strong> - every script and campaign is reviewed by you before it goes out under your name. <strong>Plain reporting</strong> - leads, conversations, and appointments, not vanity metrics. <strong>Start small</strong> - prove one system works before you scale it.</p>
     </div>
   </section>
-
-  <section id="work">
-    <div class="kicker">See our work</div>
-    <h2>Content we produce and manage.</h2>
-    <div class="panel">
-      <p><strong>YouTube:</strong> <a href="https://youtube.com/@sustainablerealestatenyc">Luxury Sustainable Real Estate NYC - Italy</a></p>
-    </div>
-  </section>
-
   <section id="contact">
     <div class="kicker">Contact</div>
     <h2>Book your free strategy call.</h2>
@@ -527,15 +325,9 @@
       <p>We usually reply within one business day.</p>
     </div>
   </section>
-
 </div>
-
-<footer>
-  <div class="wrap">
-    <p>&copy; 2026 Lead Gen and Marketing AI &nbsp;|&nbsp; Brooklyn, NY &nbsp;|&nbsp; <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p>
-  </div>
-</footer>
-
+<footer><div class="wrap"><p>&copy; 2026 Lead Gen and Marketing AI &nbsp;|&nbsp; Brooklyn, NY &nbsp;|&nbsp; <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p></div></footer>
+<audio id="aud" loop preload="none" src="2-loop.mp3"></audio>
 <script>
 (function(){
   var leads=document.getElementById('leads'), val=document.getElementById('value'), close=document.getElementById('close');
@@ -574,6 +366,8 @@
   });
 })();
 </script>
-
-</body>
-</html>
+<script>
+(function(){var a=document.getElementById('aud'),b=document.getElementById('snd');
+b.addEventListener('click',function(){if(a.paused){a.volume=0.35;a.play();b.textContent='\u266B Music on';b.setAttribute('aria-pressed','true');}else{a.pause();b.textContent='\u266B Music off';b.setAttribute('aria-pressed','false');}});})();
+</script>
+</body></html>
