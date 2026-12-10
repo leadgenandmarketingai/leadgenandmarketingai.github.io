@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Thanks - Lead Gen and Marketing AI</title><style>:root{--blue:#011F5B;--red:#990000;--hot:#ff3b3b;--ink:#f4f5fa;--muted:#aab0c4;--bg:#07080f;--card:#11131f;--line:#23263a;--lime:#c6ff3d}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--lime)}
+header{position:sticky;top:0;z-index:20;background:rgba(7,8,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:1.15rem;text-transform:uppercase}.brand span{color:var(--hot)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600}nav a:hover{color:#fff}
+#snd{background:transparent;color:var(--lime);border:1.5px solid var(--lime);border-radius:99px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:.85rem}
+#snd[aria-pressed=true]{background:var(--lime);color:#000}
+.hero{position:relative;min-height:min(88vh,700px);display:flex;align-items:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,15,.25),rgba(7,8,15,.85))}
+.hero-in{position:relative;padding-top:60px;padding-bottom:60px}
+.eyebrow{display:inline-block;background:var(--lime);color:#000;font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:4px;margin-bottom:18px}
+h1{font-size:clamp(2.6rem,9vw,6rem);line-height:.98;font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--hot)}
+.lede{max-width:620px;font-size:1.2rem;color:#dfe3f2;margin:22px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--lime);color:#000;font-weight:800;text-decoration:none;padding:14px 24px;border-radius:8px;border:2px solid var(--lime);cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}.stats b{display:block;font-size:2.2rem;font-weight:900;letter-spacing:-.03em;line-height:1}.stats span{color:var(--muted);font-size:.9rem}
+section{padding:70px 0 10px}
+.kicker{color:var(--hot);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin-bottom:10px}
+h2{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.05;font-weight:900;letter-spacing:-.03em;margin-bottom:14px}
+h3{font-size:1.2rem;font-weight:800;margin-bottom:8px}
+.sub{color:var(--muted);max-width:760px;margin-bottom:26px;font-size:1.05rem}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.twocol>div,.panel,.offer,.tile,.step,.card,.calc-results,details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.twocol>div,.panel,.offer{padding:24px}
+.panel-bad{border-color:#5a2020!important}.panel-good{border-color:#2b5a2a!important}
+ul{list-style:none}li{padding:5px 0 5px 24px;position:relative}
+li:before{content:"\2713";position:absolute;left:0;color:var(--lime);font-weight:900}
+.panel-bad li:before{content:"\2715";color:var(--hot)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.cards.four{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{padding:24px;position:relative}.card.red{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot) inset}
+.card .tag{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#000;background:var(--lime);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+.card.red .tag{background:var(--hot);color:#fff}
+.price{font-size:3rem;font-weight:900;letter-spacing:-.04em;line-height:1;margin:6px 0 14px}.price small{font-size:1rem;color:var(--muted);font-weight:600}
+.num-tag,.num{color:var(--hot);font-weight:900;font-size:1.6rem}.best{margin-top:10px;color:var(--lime);font-size:.85rem;font-weight:700}
+.steps,.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.step,.tile{padding:22px}.tile .emo{font-size:1.8rem}
+.offer p,.panel p{margin-bottom:12px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+label{display:block;font-weight:700;margin:14px 0 4px}output{color:var(--lime);font-weight:800;float:right}
+input[type=range]{width:100%;accent-color:var(--lime)}
+.calc-results{padding:24px}.calc-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.calc-row.gain strong{color:var(--lime);font-size:1.4rem}.calc-note{color:var(--muted);font-size:.85rem;margin-top:14px}
+details{padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:800}details p{margin-top:10px;color:var(--muted)}
+.video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.leadform{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:640px}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0b0d17;color:#fff;font:inherit}textarea{min-height:100px}
+.form-note{color:var(--muted);font-size:.85rem;margin-top:12px}#formSuccess{display:none;margin-top:12px;color:var(--lime);font-weight:700}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center;font-size:.9rem}
+@media(max-width:760px){.twocol,.calc{grid-template-columns:1fr}nav{display:none}.hero{min-height:min(80vh,620px)}section{padding-top:50px}}
+@media(prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:#011F5B}}
+.pay,.note,.organic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:16px;color:#dfe3f2}.pay{border-color:var(--lime)}
+.hero:after{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-100px;background:radial-gradient(circle,rgba(255,59,59,.45),transparent 65%);animation:pulse 6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.35) translate(-40px,40px);opacity:.6}}
+.ticker{overflow:hidden;background:var(--lime);color:#000;font-weight:900;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ticker div{display:inline-block;padding:10px 0;animation:tick 28s linear infinite}.ticker span{margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.vids .video{margin:0}@media(max-width:760px){.vids{grid-template-columns:1fr}}
+label:has(input[type=checkbox]){display:flex;gap:10px;align-items:center;font-weight:600}input[type=file]{color:var(--muted);margin-top:4px}
+
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:10px 0 24px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.post .art{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-weight:900;font-size:1.7rem;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}
+.post .cap{padding:14px 16px;color:var(--muted);font-size:.9rem}.post .cap b{color:#fff;display:block;margin-bottom:4px}
+.a1{background:linear-gradient(135deg,#011F5B,#1b3a8a)}.a2{background:linear-gradient(135deg,#990000,#ff3b3b)}.a3{background:var(--lime);color:#000}.a4{background:linear-gradient(135deg,#0a0a14,#990000)}
+.lvl{display:inline-block;font-size:.7rem;font-weight:800;background:var(--lime);color:#000;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.addon{border:2px dashed var(--lime);border-radius:14px;padding:20px 24px;margin-top:16px;background:rgba(198,255,61,.05)}
+.addon h3{color:var(--lime)}
+.mock{background:#fff;color:#111;border-radius:14px;overflow:hidden;max-width:520px;margin:10px 0}
+.mock .bar{background:#e9e9ee;padding:8px 12px;font-size:.75rem;color:#555}
+.mock .in{padding:26px}.mock h4{font-size:1.5rem;line-height:1.1;color:#011F5B;margin-bottom:8px}.mock .b{display:inline-block;background:#990000;color:#fff;padding:8px 16px;border-radius:6px;font-weight:700;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.intake{max-width:760px;margin:0 auto;padding:40px 20px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;background:var(--card)}legend{padding:0 8px;font-weight:800;color:var(--lime)}
+.hint{color:var(--muted);font-size:.85rem;margin-top:4px}
+</style></head><body><header><div class="wrap"><div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">Lead Gen <span>and</span> Marketing AI</a></div><nav><a href="index.html">Home</a><a href="intake.html">Get started</a></nav></div></header><div class="intake"><div class="kicker">Got it</div><h2>Your intake is in.</h2><p class="sub">We will read everything and come back with a written plan, usually within one business day. Questions? <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p><a class="btn" href="index.html">Back to home</a></div></body></html>
