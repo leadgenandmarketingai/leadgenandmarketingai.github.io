@@ -53,7 +53,7 @@ input[type=range]{width:100%;accent-color:var(--lime)}
 details{padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:800}details p{margin-top:10px;color:var(--muted)}
 .video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .leadform{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:640px}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0b0d17;color:#fff;font:inherit}textarea{min-height:100px}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0b0d17;color:#fff;font:inherit}textarea{min-height:100px}
 .form-note{color:var(--muted);font-size:.85rem;margin-top:12px}#formSuccess{display:none;margin-top:12px;color:var(--lime);font-weight:700}
 footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center;font-size:.9rem}
 @media(max-width:760px){.twocol,.calc{grid-template-columns:1fr}nav{display:none}.hero{min-height:min(80vh,620px)}section{padding-top:50px}}
@@ -65,16 +65,33 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var
 .ticker div{display:inline-block;padding:10px 0;animation:tick 28s linear infinite}.ticker span{margin:0 22px}
 @keyframes tick{to{transform:translateX(-50%)}}
 .vids{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.vids .video{margin:0}@media(max-width:760px){.vids{grid-template-columns:1fr}}
+label:has(input[type=checkbox]){display:flex;gap:10px;align-items:center;font-weight:600}input[type=file]{color:var(--muted);margin-top:4px}
+
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:10px 0 24px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.post .art{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-weight:900;font-size:1.7rem;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}
+.post .cap{padding:14px 16px;color:var(--muted);font-size:.9rem}.post .cap b{color:#fff;display:block;margin-bottom:4px}
+.a1{background:linear-gradient(135deg,#011F5B,#1b3a8a)}.a2{background:linear-gradient(135deg,#990000,#ff3b3b)}.a3{background:var(--lime);color:#000}.a4{background:linear-gradient(135deg,#0a0a14,#990000)}
+.lvl{display:inline-block;font-size:.7rem;font-weight:800;background:var(--lime);color:#000;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.addon{border:2px dashed var(--lime);border-radius:14px;padding:20px 24px;margin-top:16px;background:rgba(198,255,61,.05)}
+.addon h3{color:var(--lime)}
+.mock{background:#fff;color:#111;border-radius:14px;overflow:hidden;max-width:520px;margin:10px 0}
+.mock .bar{background:#e9e9ee;padding:8px 12px;font-size:.75rem;color:#555}
+.mock .in{padding:26px}.mock h4{font-size:1.5rem;line-height:1.1;color:#011F5B;margin-bottom:8px}.mock .b{display:inline-block;background:#990000;color:#fff;padding:8px 16px;border-radius:6px;font-weight:700;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.intake{max-width:760px;margin:0 auto;padding:40px 20px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;background:var(--card)}legend{padding:0 8px;font-weight:800;color:var(--lime)}
+.hint{color:var(--muted);font-size:.85rem;margin-top:4px}
 </style></head>
 <body id="top">
 <header><div class="wrap"><div class="brand">Lead Gen <span>and</span> Marketing AI</div>
-<nav><a href="#packages">Packages</a><a href="#services">Services</a><a href="#calculator">Estimator</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<nav><a href="#packages">Menu</a><a href="#services">Services</a><a href="#calculator">Estimator</a><a href="#work">Work</a><a href="intake.html">Get started</a></nav>
 <button id="snd" type="button" aria-pressed="false" aria-label="Turn music on">&#9835; Music off</button></div></header>
 <section class="hero"><video autoplay muted loop playsinline poster="" id="hv"><source src="1-hero.mp4" type="video/mp4"></video><div class="shade"></div>
 <div class="wrap hero-in"><div class="eyebrow">AI lead gen &middot; follow-up &middot; content</div>
 <h1>Stop losing leads.<br><em>Start closing them.</em></h1>
 <p class="lede">We build AI systems that find your next customers, follow up in minutes, not days, and keep your pipeline moving while you run your business.</p>
-<div class="cta"><a class="btn" href="#contact">Book a free strategy call</a><a class="btn ghost" href="#calculator">See what a slow reply costs</a></div>
+<div class="cta"><a class="btn" href="intake.html">Start your free intake</a><a class="btn ghost" href="#calculator">See what a slow reply costs</a></div>
 <div class="stats"><div><b>Minutes</b><span>to first reply</span></div><div><b>$0</b><span>ad spend on social</span></div><div><b>100%</b><span>you approve the words</span></div></div></div></section>
 <div class="ticker"><div><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span><span>Replies in minutes</span><span>No ad spend</span><span>You approve every word</span><span>No long contract</span></div></div>
 <div class="wrap">
@@ -106,8 +123,8 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var
     </div>
   </section>
   <section id="packages">
-    <div class="kicker">Pick your level</div>
-    <h2>Four ways to get seen.</h2>
+    <div class="kicker">The menu</div>
+    <h2>Pick your level. Four ways to get seen.</h2>
     <p class="sub">Month to month. Cancel with 30 days' notice. First month is paid up front, before any work begins.</p>
     <div class="cards four">
       <div class="card"><div class="tag">Dip a toe</div><h3>Side Quest</h3><div class="price">$200<small>/month</small></div>
@@ -117,17 +134,31 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var
       <div class="card"><div class="tag">Level up</div><h3>Glow Up</h3><div class="price">$600<small>/month</small></div>
         <ul><li>12 posts per month across 2 platforms</li><li>Custom graphics and captions</li><li>1 short video per month</li><li>Monthly performance report</li></ul></div>
       <div class="card red"><div class="tag">All in</div><h3>Full Send</h3><div class="price">$1,000<small>/month</small></div>
-        <ul><li>20 posts per month across 3 platforms</li><li>Custom graphics and captions</li><li>4 short videos per month</li><li>Replies to comments and messages, next business day</li><li>Monthly strategy call and report</li></ul></div>
+        <ul><li>20 posts per month across 3 platforms</li><li>Custom graphics and captions</li><li>4 short videos per month</li><li>Replies to comments and messages, next business day</li><li>Monthly strategy report, written</li></ul></div>
     </div>
     <div class="pay" id="pay">
       <h3>How to pay</h3>
       <p>Pay by Zelle to <strong>terrence.d.alexander@gmail.com</strong>. Your first month is paid up front, before any work begins. Questions first? Email <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a>.</p>
     </div>
-    </section>
+  
+    <div class="addon"><h3>Landing page add-on</h3><p>A fast, focused page for one offer, with a lead form and instant alerts. <strong>$350 one-time</strong> on any level. <strong>One landing page is included free with Full Send.</strong> <a href="sample-landing.html">See a sample page &rarr;</a></p></div>
+  </section>
+  <section id="samples">
+    <div class="kicker">What you get</div>
+    <h2>See it before you buy it.</h2>
+    <p class="sub">Sample posts by level. Yours use your photos, your brand and your real numbers.</p>
+    <div class="samples">
+      <div class="post"><div class="art a1">3 state programs that pay you to upgrade</div><div class="cap"><span class="lvl">Side Quest</span><b>Graphic post</b>Built from your photos and your offer.</div></div>
+      <div class="post"><div class="art a2">$5,000 back on your home</div><div class="cap"><span class="lvl">Main Character</span><b>Custom graphic + caption</b>Branded design with a caption in your voice.</div></div>
+      <div class="post"><div class="art a3">Swipe: 4 steps to a lower bill</div><div class="cap"><span class="lvl">Glow Up</span><b>Carousel + short video</b>Two platforms, plus one short video a month.</div></div>
+      <div class="post"><div class="art a4">Your comments, answered</div><div class="cap"><span class="lvl">Full Send</span><b>Everything + replies</b>20 posts, 4 short videos, next-business-day replies.</div></div>
+    </div>
+    <p class="sub">Sample short video: our own channel's work is below in <a href="#work">See our work</a>.</p>
+  </section>
   <section id="services">
     <div class="kicker">Services</div>
     <h2>Everything you need to turn attention into appointments.</h2>
-    <p class="sub">Pick one service to start, or let us build the full system. Every engagement starts with a free strategy call and a written plan - you approve the scope before anything launches.</p>
+    <p class="sub">Pick one service to start, or let us build the full system. Every engagement starts with a short intake you fill out on your own time and a written plan - you approve the scope before anything launches.</p>
     <div class="cards">
       <div class="card">
         <div class="num-tag">01</div>
@@ -173,8 +204,8 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
-        <h3>Strategy call</h3>
-        <p>We look at where your leads come from today, where they leak, and what one working system would be worth to you. Free, no pressure.</p>
+        <h3>Send your intake</h3>
+        <p>Record a quick video or voice note, or fill out the template. Tell us your business, goal, audience, offer, brand and examples you like. No calls, no scheduling.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
@@ -227,7 +258,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var
         <li>What a licensing scope would - and would not - include</li>
       </ul>
       <p><a href="https://getmydataoffer.com/?ref=rp-37b9207cdd7a4f32be3237d90f67c665">Check your fit - free review →</a></p>
-      <p>Prefer to talk it through first? <a href="#contact">Book the strategy call</a> and mention the data review - we'll walk through whether your business fits before you submit anything.</p>
+      <p>Prefer to talk it through first? <a href="intake.html">send your intake</a> and mention the data review - we'll check whether your business fits before you submit anything.</p>
     </div>
   </section>
   <section id="calculator">
@@ -242,7 +273,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var
         <input type="range" id="value" min="500" max="50000" step="500" value="5000">
         <label for="close">Your current close rate <output id="closeOut">20%</output></label>
         <input type="range" id="close" min="5" max="60" step="1" value="20">
-        <p class="calc-note">Illustrative only: it assumes the same lead volume and deal value, with a 5-point close-rate improvement from faster, more consistent follow-up. Your plan on the strategy call uses your actual numbers.</p>
+        <p class="calc-note">Illustrative only: it assumes the same lead volume and deal value, with a 5-point close-rate improvement from faster, more consistent follow-up. Your plan uses your actual numbers.</p>
       </div>
       <div class="calc-results" aria-live="polite">
         <h3>YOUR MONTHLY PICTURE</h3>
@@ -278,8 +309,8 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var
       <p>No long-term contract is required to start. We earn the next month by showing you leads, conversations, and appointments from this one.</p>
     </details>
     <details>
-      <summary>What does the strategy call cover?</summary>
-      <p>Where your leads come from, where they're leaking, what your list is worth, and the single system we'd build first - with pricing in writing afterward. If we're not the right fit, you'll still leave knowing your numbers.</p>
+      <summary>What happens after I send my intake?</summary>
+      <p>We read or watch everything you sent, then come back with a written plan: what we will build, what it costs, and when it starts. If we are not the right fit, you will still have your numbers.</p>
     </details>
   </section>
   <section id="about">
@@ -291,39 +322,11 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var
     </div>
   </section>
   <section id="contact">
-    <div class="kicker">Contact</div>
-    <h2>Book your free strategy call.</h2>
-    <p class="sub">Tell us a little about your business and where leads are slipping. We'll come back with a time - same day or next day whenever possible - and a plan in writing after we talk.</p>
-    <form class="leadform" id="leadForm">
-      <label for="fName">Your name *</label>
-      <input type="text" id="fName" required>
-      <label for="fBiz">Business name</label>
-      <input type="text" id="fBiz">
-      <label for="fEmail">Email *</label>
-      <input type="email" id="fEmail" required>
-      <label for="fPhone">Phone</label>
-      <input type="tel" id="fPhone">
-      <label for="fType">What kind of business?</label>
-      <select id="fType">
-        <option>Real estate</option>
-        <option>Solar / home services</option>
-        <option>Financial services</option>
-        <option>Local service business</option>
-        <option>Professional services</option>
-        <option>B2B company</option>
-        <option>Other</option>
-      </select>
-      <label for="fGoal">Where are leads slipping right now? *</label>
-      <textarea id="fGoal" required></textarea>
-      <button class="btn" type="submit">Start the conversation →</button>
-      <p class="form-note">Submitting opens your email app with everything pre-filled, addressed to Lead Gen and Marketing AI - just press send. Nothing is stored on this page.</p>
-      <div id="formSuccess">✓ Your email is ready - check your email app and press send. We'll reply with strategy-call times.</div>
-    </form>
-    <div class="panel" style="margin-top: 20px;">
-      <p><strong>Email:</strong> <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p>
-      <p><strong>Based in:</strong> Brooklyn, New York - working with clients remotely</p>
-      <p>We usually reply within one business day.</p>
-    </div>
+    <div class="kicker">Get started</div>
+    <h2>No calls. Send it your way.</h2>
+    <p class="sub">Talk into your phone for two minutes, or fill out the template. Either way you get a written plan back.</p>
+    <div class="cta"><a class="btn" href="intake.html">Start your free intake</a></div>
+    <div class="panel" style="margin-top:20px"><p><strong>Email:</strong> <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p><p><strong>Based in:</strong> Brooklyn, New York - working with clients remotely</p><p>We usually reply within one business day.</p></div>
   </section>
 </div>
 <footer><div class="wrap"><p>&copy; 2026 Lead Gen and Marketing AI &nbsp;|&nbsp; Brooklyn, NY &nbsp;|&nbsp; <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a></p></div></footer>
@@ -347,23 +350,6 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0;color:var
   }
   [leads,val,close].forEach(function(el){ el.addEventListener('input',calc); });
   calc();
-
-  document.getElementById('leadForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var name=document.getElementById('fName').value.trim(),
-        biz=document.getElementById('fBiz').value.trim(),
-        email=document.getElementById('fEmail').value.trim(),
-        phone=document.getElementById('fPhone').value.trim(),
-        type=document.getElementById('fType').value,
-        goal=document.getElementById('fGoal').value.trim();
-    var subject=encodeURIComponent('Strategy call request - '+name+(biz?' ('+biz+')':''));
-    var body=encodeURIComponent(
-      'Name: '+name+'\nBusiness: '+(biz||'-')+'\nEmail: '+email+'\nPhone: '+(phone||'-')+
-      '\nBusiness type: '+type+'\n\nWhere leads are slipping:\n'+goal+
-      '\n\n- Sent from leadgenandmarketingai.com');
-    window.location.href='mailto:terry@leadgenandmarketingai.com?subject='+subject+'&body='+body;
-    document.getElementById('formSuccess').style.display='block';
-  });
 })();
 </script>
 <script>
