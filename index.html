@@ -78,6 +78,9 @@
   .panel-good li::before { content: "\2713"; position: absolute; left: 0; color: #1e6b1e; font-weight: 700; }
 
   .cards { display: flex; gap: 24px; flex-wrap: wrap; }
+  .cards.four .card { flex: 1 1 210px; padding: 22px; }
+  .pay { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 8px; padding: 22px 26px; margin-top: 24px; }
+  .pay h3 { color: var(--blue); margin-bottom: 6px; }
   .card {
     flex: 1 1 300px;
     background: var(--card);
@@ -264,7 +267,7 @@
     <div class="kicker">Packages</div>
     <h2>Social media management packages</h2>
     <p class="sub">Month to month. Cancel with 30 days' notice. First month is paid up front, before any work begins.</p>
-    <div class="cards">
+    <div class="cards four">
       <div class="card">
         <h3>Starter</h3>
         <div class="price">$200<small>/month</small></div>
@@ -283,9 +286,34 @@
           <li>Monthly performance report</li>
         </ul>
       </div>
+      <div class="card">
+        <h3>Growth</h3>
+        <div class="price">$600<small>/month</small></div>
+        <ul>
+          <li>12 posts per month across 2 platforms</li>
+          <li>Custom graphics and captions</li>
+          <li>1 short video per month</li>
+          <li>Monthly performance report</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3>Premium</h3>
+        <div class="price">$1,000<small>/month</small></div>
+        <ul>
+          <li>20 posts per month across 3 platforms</li>
+          <li>Custom graphics and captions</li>
+          <li>4 short videos per month</li>
+          <li>Replies to comments and messages, next business day</li>
+          <li>Monthly strategy call and report</li>
+        </ul>
+      </div>
     </div>
     <div class="note">
       All packages are <strong>organic only</strong>. There is no additional ad spend, ever. Other premium options are available. We can post on your existing business page or set up separate pages that you own.
+    </div>
+    <div class="pay" id="pay">
+      <h3>How to pay</h3>
+      <p>Pay by Zelle to <strong>terrence.d.alexander@gmail.com</strong>. Your first month is paid up front, before any work begins. Questions first? Email <a href="mailto:terry@leadgenandmarketingai.com">terry@leadgenandmarketingai.com</a>.</p>
     </div>
   </section>
 
